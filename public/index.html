@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Pulse</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Daily Pulse</h1>
+            <p>Share your day, inspire others.</p>
+        </header>
+
+        <main>
+            <section class="topics-section">
+                <div class="topics-header">
+                    <h2>Topics</h2>
+                    <button id="createTopicBtn" class="secondary-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M12 5v14M5 12h14"></path>
+                        </svg>
+                        New Topic
+                    </button>
+                </div>
+                <div id="topicsList" class="topics-list">
+                    <!-- Topics will be injected here -->
+                </div>
+            </section>
+
+            <section class="post-creation">
+                <textarea id="postContent" placeholder="What's on your mind today?" rows="3"></textarea>
+                <div class="image-upload-container">
+                    <label for="postImage" class="image-upload-label">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                            <polyline points="21 15 16 10 5 21"></polyline>
+                        </svg>
+                        Add Photo
+                    </label>
+                    <input type="file" id="postImage" accept="image/*" style="display: none;">
+                    <span id="fileName" class="file-name"></span>
+                </div>
+                <div class="post-footer">
+
+                    <button id="postBtn">Post Update</button>
+                </div>
+            </section>
+
+            <!-- Create Topic Modal -->
+            <div id="createTopicModal" class="modal">
+                <div class="modal-content">
+                    <span class="close-modal" id="closeTopicModal">&times;</span>
+                    <h2>Create New Topic</h2>
+                    <div class="form-group">
+                        <label>Topic Name</label>
+                        <input type="text" id="newTopicName" placeholder="e.g., Technology, Sports" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <input type="text" id="newTopicDesc" placeholder="What is this topic about?">
+                    </div>
+                    <button id="submitTopicBtn" class="save-btn">Create Topic</button>
+                </div>
+            </div>
+
+            <section class="feed">
+                <h2>Latest Updates</h2>
+                <div id="postsContainer">
+                    <!-- Posts will be injected here -->
+                </div>
+            </section>
+        </main>
+    </div>
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item active">
+            <svg viewBox="0 0 24 24">
+                <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+            </svg>
+            <span>Home</span>
+        </a>
+        <a href="search.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <span>Search</span>
+        </a>
+        <a href="chat.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span>Chat</span>
+        </a>
+        <a href="profile.html" class="nav-item">
+            <svg viewBox="0 0 24 24">
+                <path
+                    d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+            </svg>
+            <span>Profile</span>
+        </a>
+    </nav>
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/topics.js"></script>
+    <script src="js/posts.js"></script>
+    <script>
+        // Initial load
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchTopics();
+            fetchPosts();
+        });
+    </script>
+</body>
+
+</html>
